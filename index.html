@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packet Routing Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Packet Routing Simulator</h1>
+    <p>Dynamic shortest-path routing with link failures, queueing, and packet telemetry.</p>
+  </header>
+
+  <main>
+    <section class="panel network">
+      <h2>Network Graph</h2>
+      <canvas id="net" width="820" height="470"></canvas>
+    </section>
+
+    <section class="panel controls">
+      <h2>Traffic Controls</h2>
+      <label>Packets/sec
+        <input id="rate" type="range" min="1" max="80" value="22" />
+      </label>
+      <label>Failure probability
+        <input id="fail" type="range" min="0" max="100" value="8" />
+      </label>
+      <label>Recover probability
+        <input id="recover" type="range" min="0" max="100" value="22" />
+      </label>
+      <div class="actions">
+        <button id="toggle">Pause</button>
+        <button id="burst">Burst x3</button>
+        <button id="heal">Heal All Links</button>
+        <button id="reset">Reset Stats</button>
+      </div>
+      <article class="stats">
+        <p>Delivered: <strong id="delivered">0</strong></p>
+        <p>Dropped: <strong id="dropped">0</strong></p>
+        <p>Avg hops: <strong id="hops">0</strong></p>
+        <p>Avg latency: <strong id="latency">0 ms</strong></p>
+      </article>
+      <ul id="events"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
